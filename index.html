@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priyanshu | IoT & Embedded Systems Engineer Portfolio</title>
+  <meta name="description" content="Portfolio of Priyanshu, an Electronics & Communication Engineering student specializing in IoT and Embedded Systems. Inspired by cinematic, minimalist tech design.">
+  
+  <!-- Typography Import from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* CSS CUSTOM PROPERTIES (VARIABLES) */
+    :root {
+      --bg: #0a0a0a;
+      --bg-card: #111111;
+      --border: #1e1e1e;
+      --text-main: #e0e0e0;
+      --text-muted: #a0a0a0;
+      --text-dim: #555555;
+      --accent: #00ff88; /* electric mint */
+      --accent-glow: rgba(0, 255, 136, 0.15);
+      
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      
+      --max-width: 1200px;
+    }
+
+    /* GLOBAL RESET & BASICS */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      position: relative;
+      cursor: none; /* Hide default cursor to enable custom cursor */
+      overflow-x: hidden;
+    }
+
+    a, button {
+      cursor: none; /* Keep cursor hidden */
+    }
+
+    /* CUSTOM CURSOR styles */
+    .custom-cursor-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 10000;
+      transition: width 0.2s, height 0.2s, background-color 0.2s;
+    }
+
+    .custom-cursor-ring {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.08s ease-out, width 0.25s, height 0.25s, border-color 0.25s, background-color 0.25s;
+    }
+
+    body.hovering-interactive .custom-cursor-dot {
+      width: 10px;
+      height: 10px;
+    }
+
+    body.hovering-interactive .custom-cursor-ring {
+      width: 48px;
+      height: 48px;
+      border-color: var(--accent);
+      background-color: var(--accent-glow);
+    }
+
+    /* BACKGROUND GLOWS AND TEXTURES */
+    .noise-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9998;
+      opacity: 0.015;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .bg-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+      background-size: 50px 50px;
+      background-image: 
+        linear-gradient(to right, rgba(30, 30, 30, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 30, 30, 0.25) 1px, transparent 1px);
+    }
+
+    /* PRELOADER SCREEN */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--bg);
+      z-index: 99999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.8s cubic-bezier(0.85, 0, 0.15, 1), visibility 0.8s;
+    }
+
+    .preloader-content {
+      text-align: center;
+      width: 320px;
+    }
+
+    .preloader-title {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+
+    .preloader-progress-bg {
+      width: 100%;
+      height: 2px;
+      background-color: var(--border);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+    }
+
+    .preloader-progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #00cc6a);
+      box-shadow: 0 0 12px var(--accent);
+      transition: width 0.05s linear;
+    }
+
+    .preloader-counter {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    /* SCROLLBAR CUSTOMIZATION */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* HEADER & NAVIGATION */
+    #header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      border-bottom: 1px solid transparent;
+      transition: background-color 0.4s, backdrop-filter 0.4s, padding 0.4s, border-color 0.4s;
+      padding: 1.8rem 0;
+    }
+
+    #header.scrolled {
+      background-color: rgba(10, 10, 10, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 1.1rem 0;
+      border-color: var(--border);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.05em;
+      transition: opacity 0.3s;
+    }
+
+    .logo:hover {
+      opacity: 0.8;
+    }
+
+    .desktop-nav {
+      display: flex;
+      gap: 2.8rem;
+    }
+
+    .nav-link {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link.active {
+      color: var(--accent);
+    }
+
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .hamburger-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 16px;
+      background: none;
+      border: none;
+      z-index: 1100;
+    }
+
+    .hamburger-line {
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-main);
+      transition: transform 0.3s, opacity 0.3s, background-color 0.3s;
+    }
+
+    /* Mobile Nav Active Burger states */
+    .mobile-nav-active .hamburger-line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+      background-color: var(--accent);
+    }
+    .mobile-nav-active .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+    .mobile-nav-active .hamburger-line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+      background-color: var(--accent);
+    }
+
+    /* Mobile Nav Overlay Menu */
+    .mobile-nav-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(10, 10, 10, 0.98);
+      z-index: 1050;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s, visibility 0.4s;
+    }
+
+    .mobile-nav-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    .mobile-nav-link {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link.active {
+      color: var(--accent);
+    }
+
+    /* SECTION LAYOUTS & REVEALS */
+    section {
+      width: 100%;
+      padding: 120px 0;
+      position: relative;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-divider {
+      border: 0;
+      height: 1px;
+      background-color: var(--border);
+      width: 100%;
+      margin: 0;
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1), transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .scroll-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* EYEBROW / LABELS styles */
+    .eyebrow-container {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    .eyebrow-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.1;
+      margin-bottom: 3.5rem;
+    }
+
+    /* SECTION 1 - HERO */
+    .hero-section {
+      height: 100vh;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.15;
+    }
+
+    .hero-container {
+      width: 100%;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem;
+      border-radius: 30px;
+      margin-bottom: 2.2rem;
+      background-color: rgba(17, 17, 17, 0.4);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+
+    .status-text {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-main);
+    }
+
+    .hero-greeting {
+      font-family: var(--font-body);
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 10vw, 9rem);
+      font-weight: 800;
+      line-height: 0.9;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-cursor {
+      display: inline-block;
+      width: 0.08em;
+      height: 0.85em;
+      background-color: var(--accent);
+      margin-left: 0.05em;
+      animation: blink-cursor 0.75s step-end infinite;
+    }
+
+    @keyframes blink-cursor {
+      from, to { background-color: transparent }
+      50% { background-color: var(--accent) }
+    }
+
+    .hero-desc {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .btn-primary {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+    }
+
+    .btn-secondary {
+      color: var(--text-main);
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .btn-secondary span {
+      transition: transform 0.3s;
+    }
+
+    .btn-secondary:hover {
+      color: var(--accent);
+    }
+
+    .btn-secondary:hover span {
+      transform: translateX(6px);
+    }
+
+    .hero-footer-metrics {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem 4rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .metric-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .metric-dot {
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    .metric-item span {
+      color: var(--text-muted);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.6;
+    }
+
+    .scroll-arrow {
+      width: 14px;
+      height: 14px;
+      border-right: 1px solid var(--text-main);
+      border-bottom: 1px solid var(--text-main);
+      transform: rotate(45deg);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) rotate(45deg);
+      }
+      40% {
+        transform: translateY(-8px) rotate(45deg);
+      }
+      60% {
+        transform: translateY(-4px) rotate(45deg);
+      }
+    }
+
+    /* SECTION 2 - ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 4.5rem;
+    }
+
+    .about-bio p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .specialty-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 2.5rem;
+    }
+
+    .specialty-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      border: 1px solid rgba(0, 255, 136, 0.25);
+      background-color: rgba(0, 255, 136, 0.03);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .education-card {
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      padding: 2.2rem;
+      border-radius: 6px;
+      height: fit-content;
+    }
+
+    .education-card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.05em;
+      margin-bottom: 2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .education-item {
+      padding: 1.2rem 0;
+    }
+
+    .education-item:first-of-type {
+      padding-top: 0;
+    }
+
+    .education-item:not(:last-child) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-degree {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .edu-percentage {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .edu-school {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-year {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    /* SECTION 3 - SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.2rem;
+    }
+
+    .skill-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2.2rem;
+      border-radius: 6px;
+      transition: border-color 0.3s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .skill-category-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-main);
+      margin-bottom: 1.8rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .skill-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .skill-bar-bg {
+      width: 100%;
+      height: 6px;
+      background-color: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      width: 0; /* Animated dynamically */
+      background: linear-gradient(90deg, var(--accent), #00cc6a);
+      border-radius: 3px;
+      transition: width 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    /* SECTION 4 - PROJECTS (Active Theory Work Page style) */
+    .filter-tabs {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    .filter-tab {
+      background: none;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 0.5rem 0.2rem;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .filter-tab:hover {
+      color: var(--text-main);
+    }
+
+    .filter-tab.active {
+      color: var(--accent);
+    }
+
+    .filter-tab::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .filter-tab.active::after {
+      width: 100%;
+    }
+
+    .project-rows-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-row {
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      border-left: 2px solid transparent;
+      width: 100%;
+    }
+
+    .project-row:hover {
+      background-color: rgba(255, 255, 255, 0.015);
+      padding-left: 16px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .project-row-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .project-row-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex: 1;
+    }
+
+    .project-row-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      min-width: 24px;
+    }
+
+    .project-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .project-row-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 3.5vw, 1.85rem);
+      font-weight: 700;
+      color: var(--text-main);
+      transition: color 0.3s ease;
+    }
+
+    .project-row:hover .project-row-title {
+      color: var(--accent);
+    }
+
+    .project-row-brief {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .project-row-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .project-row-category-tag {
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-size: 0.65rem;
+      letter-spacing: 0.05em;
+    }
+
+    .project-row-date {
+      color: var(--text-dim);
+    }
+
+    .project-row-arrow {
+      color: var(--text-muted);
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+
+    .project-row.expanded .project-row-arrow {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    /* EXPANDED ACCORDION AREA */
+    .project-expanded-area {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+      opacity: 0;
+      width: 100%;
+    }
+
+    .project-row.expanded .project-expanded-area {
+      opacity: 1;
+    }
+
+    .project-expanded-content {
+      padding-top: 24px;
+      padding-bottom: 8px;
+    }
+
+    .project-details-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+    }
+
+    .project-expanded-desc {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    .project-expanded-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .project-metrics-container {
+      margin-top: 24px;
+    }
+
+    .project-metrics-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .project-metrics-list li {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 300;
+    }
+
+    .project-metrics-list li span {
+      color: var(--accent);
+    }
+
+    .project-tech-container {
+      margin-bottom: 24px;
+    }
+
+    .project-tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-tech-pills .tech-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 4px;
+      color: var(--accent);
+      background-color: var(--bg-card);
+    }
+
+    .project-details-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 24px;
+    }
+
+    .project-github-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      padding: 10px 20px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 4px;
+      transition: all 0.3s;
+      width: fit-content;
+    }
+
+    .project-github-link-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 12px rgba(0, 255, 136, 0.12);
+    }
+
+    .project-mobile-image {
+      display: none;
+      width: 100%;
+      height: 200px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .project-mobile-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* MOUSE-FOLLOWING FLOATING PREVIEW */
+    #project-floating-preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 380px;
+      height: 240px;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #project-floating-preview.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .preview-image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .preview-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-image-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      background-color: rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      border-radius: 2px;
+    }
+
+    /* SECTION 5 - EXPERIENCE/TIMELINE */
+    .timeline-container {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background-color: var(--border);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 4rem;
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .timeline-item:nth-child(even) {
+      justify-content: flex-start;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--bg);
+      border: 2px solid var(--accent);
+      z-index: 10;
+      transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+
+    .timeline-item:hover .timeline-dot {
+      background-color: var(--accent);
+      transform: translateX(-50%) scale(1.3);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .timeline-content {
+      width: 44%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem;
+      transition: border-color 0.3s;
+    }
+
+    .timeline-item:hover .timeline-content {
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.8rem;
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .timeline-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* SECTION 6 - CONTACT */
+    .contact-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 800;
+      line-height: 0.95;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-subtext {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: var(--text-muted);
+      margin-bottom: 4.5rem;
+      max-width: 600px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4.5rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+    }
+
+    .contact-value {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.3s;
+      width: fit-content;
+    }
+
+    a.contact-value:hover {
+      color: var(--accent);
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .social-link {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: color 0.3s, transform 0.3s;
+      width: fit-content;
+    }
+
+    .social-link:hover {
+      color: var(--accent);
+      transform: translateX(10px);
+    }
+
+    .social-arrow {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      color: var(--text-dim);
+      transition: color 0.3s;
+    }
+
+    .social-link:hover .social-arrow {
+      color: var(--accent);
+    }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 0;
+      background-color: var(--bg);
+    }
+
+    .footer-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .footer-left {
+      color: var(--text-dim);
+    }
+
+    .footer-right {
+      color: var(--text-dim);
+    }
+
+    /* MEDIA QUERIES (RESPONSIVENESS) */
+    @media (max-width: 1024px) {
+      .timeline-container::before {
+        left: 2rem;
+      }
+      .timeline-item {
+        justify-content: flex-end;
+        margin-bottom: 3rem;
+      }
+      .timeline-item:nth-child(even) {
+        justify-content: flex-end;
+      }
+      .timeline-dot {
+        left: 2rem;
+      }
+      .timeline-content {
+        width: calc(100% - 4rem);
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 80px 0;
+      }
+
+      .desktop-nav {
+        display: none;
+      }
+
+      .hamburger-btn {
+        display: flex;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+
+      .footer-container {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      /* Hide floating project preview, toggle mobile inline image */
+      #project-floating-preview {
+        display: none !important;
+      }
+      .project-mobile-image {
+        display: block;
+      }
+      .project-details-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .project-row-category-tag {
+        display: none; /* Simplify row details on mobile */
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-footer-metrics {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .contact-value {
+        font-size: 1.15rem;
+      }
+
+      .social-link {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* ACCESSIBILITY PREFERS-REDUCED-MOTION SUPPORT */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0s !important;
+        scroll-behavior: auto !important;
+      }
+
+      .custom-cursor-dot,
+      .custom-cursor-ring,
+      #project-floating-preview {
+        display: none !important;
+      }
+
+      body {
+        cursor: auto !important;
+      }
+
+      .scroll-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .skill-bar-fill {
+        transition: none !important;
+      }
+      
+      .project-expanded-area {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND OVERLAYS -->
+  <div class="noise-overlay"></div>
+  <div class="bg-grid"></div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="custom-cursor-dot"></div>
+  <div class="custom-cursor-ring"></div>
+
+  <!-- MOUSE-FOLLOWING PROJECT FLOATING PREVIEW (Active Theory Style) -->
+  <div id="project-floating-preview">
+    <div class="preview-image-wrapper">
+      <img src="" alt="Project Preview">
+      <div class="preview-image-caption"></div>
+    </div>
+  </div>
+
+  <!-- PRELOADER SCREEN -->
+  <div id="preloader">
+    <div class="preloader-content">
+      <div class="preloader-title">P.</div>
+      <div class="preloader-progress-bg">
+        <div class="preloader-progress-bar"></div>
+      </div>
+      <div class="preloader-counter">0%</div>
+    </div>
+  </div>
+
+  <!-- HEADER NAVIGATION -->
+  <header id="header">
+    <div class="nav-container">
+      <a href="#" class="logo">P.</a>
+      <nav class="desktop-nav">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <button class="hamburger-btn" aria-label="Toggle Navigation Menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-nav-overlay">
+    <div class="mobile-nav-links">
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#skills" class="mobile-nav-link">Skills</a>
+      <a href="#projects" class="mobile-nav-link">Projects</a>
+      <a href="#experience" class="mobile-nav-link">Experience</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    
+    <!-- SECTION 1 - HERO -->
+    <section id="hero" class="hero-section">
+      <svg class="hero-bg-canvas" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <!-- Circuit grid backdrop layout -->
+        <defs>
+          <pattern id="dotPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+            <circle cx="20" cy="20" r="1" fill="#1e1e1e" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#dotPattern)" />
+        <path d="M 100,200 L 250,200 L 300,250 M 500,100 L 500,300 L 550,350 M 800,400 L 950,400 L 1000,350" 
+              stroke="#1a3325" stroke-width="1" fill="none" />
+        <circle cx="300" cy="250" r="3" fill="#00ff88" opacity="0.6"/>
+        <circle cx="550" cy="350" r="3" fill="#00ff88" opacity="0.6"/>
+        <circle cx="1000" cy="350" r="3" fill="#00ff88" opacity="0.6"/>
+      </svg>
+      <div class="container hero-container">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span class="status-text">Available for Opportunities</span>
+        </div>
+        <div class="hero-greeting">Hi, I'm</div>
+        <h1 class="hero-title"><span class="hero-title-text"></span><span class="hero-cursor"></span></h1>
+        <p class="hero-desc">Electronics & Communication Engineering student building smart hardware solutions.</p>
+        
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects &nbsp;↗</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch &nbsp;<span>→</span></a>
+        </div>
+
+        <div class="hero-footer-metrics">
+          <div class="metric-item">
+            <span class="metric-dot">·</span>
+            <span>7 Selected Works</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-dot">·</span>
+            <span>12+ Technologies</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-dot">·</span>
+            <span>Graduating 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span class="scroll-arrow"></span>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 2 - ABOUT -->
+    <section id="about" class="scroll-reveal">
+      <div class="container">
+        <div class="eyebrow-container">
+          <span class="section-num">001 /</span>
+          <span class="eyebrow-label">About</span>
+        </div>
+        <h2 class="section-title">Bridging Hardware & Software.</h2>
+        
+        <div class="about-grid">
+          <div class="about-bio">
+            <p>I am a passionate Electronics & Communication Engineering student at R.R. Institute, deeply invested in building smart hardware systems that seamlessly interact with cloud architectures.</p>
+            <p>My interest lies at the intersection of embedded code execution, sensor telemetry, and reliable microcomputer protocols. From low-level memory optimizations in C++ to structuring high-level real-time data visualizers, I focus on building responsive, end-to-end hardware solutions.</p>
+            <div class="specialty-list">
+              <span class="specialty-pill">IoT Solutions</span>
+              <span class="specialty-pill">Embedded Systems</span>
+              <span class="specialty-pill">Hardware Design</span>
+              <span class="specialty-pill">Machine Learning</span>
+            </div>
+          </div>
+
+          <div class="education-card">
+            <h3 class="education-card-title">EDUCATION</h3>
+            <div class="education-item">
+              <div class="edu-header">
+                <span class="edu-degree">B.Tech ECE</span>
+                <span class="edu-percentage">74%</span>
+              </div>
+              <div class="edu-school">R.R. Institute</div>
+              <div class="edu-year">2022 — 2026</div>
+            </div>
+            <div class="education-item">
+              <div class="edu-header">
+                <span class="edu-degree">12th Grade</span>
+                <span class="edu-percentage">63%</span>
+              </div>
+              <div class="edu-school">Cosmopolitan Inter College</div>
+              <div class="edu-year">2022</div>
+            </div>
+            <div class="education-item">
+              <div class="edu-header">
+                <span class="edu-degree">10th Grade</span>
+                <span class="edu-percentage">82%</span>
+              </div>
+              <div class="edu-school">Cosmopolitan Inter College</div>
+              <div class="edu-year">2020</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 3 - SKILLS -->
+    <section id="skills" class="scroll-reveal">
+      <div class="container">
+        <div class="eyebrow-container">
+          <span class="section-num">002 /</span>
+          <span class="eyebrow-label">Skills</span>
+        </div>
+        <h2 class="section-title">Technical Toolkit.</h2>
+
+        <div class="skills-grid">
+          
+          <!-- Category 1 -->
+          <div class="skill-card">
+            <h3 class="skill-category-title">Programming</h3>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>C / C++</span>
+                  <span>90%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="90"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>Python</span>
+                  <span>85%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="85"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>Embedded C</span>
+                  <span>88%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="88"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>HTML / CSS / JS</span>
+                  <span>80%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="80"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2 -->
+          <div class="skill-card">
+            <h3 class="skill-category-title">Hardware</h3>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>Arduino</span>
+                  <span>95%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="95"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>Raspberry Pi</span>
+                  <span>85%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="85"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>ESP32 / ESP8266</span>
+                  <span>92%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="92"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>PCB Design</span>
+                  <span>75%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="75"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3 -->
+          <div class="skill-card">
+            <h3 class="skill-category-title">IoT & Cloud</h3>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>ThingSpeak</span>
+                  <span>85%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="85"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>Google Cloud IoT</span>
+                  <span>70%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="70"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>Firebase</span>
+                  <span>80%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="80"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>Blynk</span>
+                  <span>90%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="90"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 4 -->
+          <div class="skill-card">
+            <h3 class="skill-category-title">Protocols & Tools</h3>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>I2C / SPI / UART</span>
+                  <span>90%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="90"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>MQTT / HTTP</span>
+                  <span>85%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="85"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>MATLAB</span>
+                  <span>75%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="75"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>Git / VS Code</span>
+                  <span>85%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" data-percentage="85"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 4 - PROJECTS -->
+    <section id="projects" class="scroll-reveal">
+      <div class="container">
+        <div class="eyebrow-container">
+          <span class="section-num">003 /</span>
+          <span class="eyebrow-label">Projects</span>
+        </div>
+        <h2 class="section-title">Selected Works.</h2>
+
+        <!-- Project Category Filters -->
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="iot">IoT</button>
+          <button class="filter-tab" data-filter="embedded">Embedded</button>
+          <button class="filter-tab" data-filter="web">Web</button>
+        </div>
+
+        <div class="project-rows-list">
+          
+          <!-- Project 1 -->
+          <div class="project-row" data-category="iot" data-image="/images/projects/smart-shoes-real.jpeg" data-brief="Safety & Guidance for Visually Impaired">
+            <div class="project-row-main">
+              <div class="project-row-left">
+                <span class="project-row-num">01</span>
+                <div class="project-row-info">
+                  <h3 class="project-row-title">Smart Shoes with IoT</h3>
+                  <span class="project-row-brief">Safety & Guidance for Visually Impaired</span>
+                </div>
+              </div>
+              <div class="project-row-right">
+                <span class="project-row-category-tag">IoT</span>
+                <span class="project-row-date">2025</span>
+                <span class="project-row-arrow">↓</span>
+              </div>
+            </div>
+            <div class="project-expanded-area">
+              <div class="project-expanded-content">
+                <div class="project-details-grid">
+                  <div>
+                    <p class="project-expanded-desc">Designed IoT-enabled smart shoes using ESP32, HC-SR04 ultrasonic sensors, and MPU6050 accelerometer to detect obstacles and trigger vibration alerts. Integrates GSM for real-time emergency panic alerts, body temperature monitoring, and step/fall detection via G-force thresholds, logging vitals to a live dashboard.</p>
+                    <div class="project-mobile-image">
+                      <img src="/images/projects/smart-shoes-real.jpeg" alt="Smart Shoes with IoT">
+                    </div>
+                    <div class="project-metrics-container">
+                      <h4 class="project-expanded-subtitle">Key Metrics</h4>
+                      <ul class="project-metrics-list">
+                        <li><span>↳</span> 90% detection accuracy</li>
+                        <li><span>↳</span> Real-time vibration alerts</li>
+                        <li><span>↳</span> G-Force fall detection</li>
+                        <li><span>↳</span> Live Web Dashboard</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="project-details-right">
+                    <div class="project-tech-container">
+                      <h4 class="project-expanded-subtitle">System Architecture</h4>
+                      <div class="project-tech-pills">
+                        <span class="tech-pill">ESP32</span>
+                        <span class="tech-pill">HC-SR04</span>
+                        <span class="tech-pill">MPU6050</span>
+                        <span class="tech-pill">DS18B20</span>
+                        <span class="tech-pill">DHT11</span>
+                        <span class="tech-pill">GSM Module</span>
+                        <span class="tech-pill">C++</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-row" data-category="iot" data-image="/images/projects/health-monitoring.png" data-brief="Remote Patient Vitals Tracking">
+            <div class="project-row-main">
+              <div class="project-row-left">
+                <span class="project-row-num">02</span>
+                <div class="project-row-info">
+                  <h3 class="project-row-title">IoT Health Monitoring</h3>
+                  <span class="project-row-brief">Remote Patient Vitals Tracking</span>
+                </div>
+              </div>
+              <div class="project-row-right">
+                <span class="project-row-category-tag">IoT</span>
+                <span class="project-row-date">2024</span>
+                <span class="project-row-arrow">↓</span>
+              </div>
+            </div>
+            <div class="project-expanded-area">
+              <div class="project-expanded-content">
+                <div class="project-details-grid">
+                  <div>
+                    <p class="project-expanded-desc">A comprehensive health monitoring system transmitting vital signs to Firebase. Doctors can monitor patients remotely with real-time heart rate, SpO2, and temperature data with 95% accuracy.</p>
+                    <div class="project-mobile-image">
+                      <img src="/images/projects/health-monitoring.png" alt="IoT Health Monitoring">
+                    </div>
+                    <div class="project-metrics-container">
+                      <h4 class="project-expanded-subtitle">Key Metrics</h4>
+                      <ul class="project-metrics-list">
+                        <li><span>↳</span> 95% vitals accuracy</li>
+                        <li><span>↳</span> 24/7 continuous tracking</li>
+                        <li><span>↳</span> Firebase cloud dashboard</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="project-details-right">
+                    <div class="project-tech-container">
+                      <h4 class="project-expanded-subtitle">System Architecture</h4>
+                      <div class="project-tech-pills">
+                        <span class="tech-pill">ESP32</span>
+                        <span class="tech-pill">Heart Rate Sensor</span>
+                        <span class="tech-pill">SpO2 Sensor</span>
+                        <span class="tech-pill">DS18B20</span>
+                        <span class="tech-pill">Firebase</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-row" data-category="iot" data-image="/images/projects/smart-cart.png" data-brief="Self-Following & Automated Billing Cart">
+            <div class="project-row-main">
+              <div class="project-row-left">
+                <span class="project-row-num">03</span>
+                <div class="project-row-info">
+                  <h3 class="project-row-title">Smart Autonomous Cart</h3>
+                  <span class="project-row-brief">Self-Following & Automated Billing Cart</span>
+                </div>
+              </div>
+              <div class="project-row-right">
+                <span class="project-row-category-tag">IoT</span>
+                <span class="project-row-date">2025</span>
+                <span class="project-row-arrow">↓</span>
+              </div>
+            </div>
+            <div class="project-expanded-area">
+              <div class="project-expanded-content">
+                <div class="project-details-grid">
+                  <div>
+                    <p class="project-expanded-desc">An autonomous shopping cart that follows the user using 3 ultrasonic sensors with proportional speed control, obstacle avoidance, and emergency reverse. Features RFID-based auto-billing, LCD screen display, and IR sensor triggered item removal.</p>
+                    <div class="project-mobile-image">
+                      <img src="/images/projects/smart-cart.png" alt="Smart Autonomous Cart">
+                    </div>
+                    <div class="project-metrics-container">
+                      <h4 class="project-expanded-subtitle">Key Metrics</h4>
+                      <ul class="project-metrics-list">
+                        <li><span>↳</span> Proportional speed control</li>
+                        <li><span>↳</span> RFID auto-billing</li>
+                        <li><span>↳</span> IR item removal</li>
+                        <li><span>↳</span> Hosted JSON API & Dashboard</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="project-details-right">
+                    <div class="project-tech-container">
+                      <h4 class="project-expanded-subtitle">System Architecture</h4>
+                      <div class="project-tech-pills">
+                        <span class="tech-pill">Arduino UNO</span>
+                        <span class="tech-pill">ESP8266 NodeMCU</span>
+                        <span class="tech-pill">MFRC522 RFID</span>
+                        <span class="tech-pill">LiquidCrystal_I2C</span>
+                        <span class="tech-pill">IR Sensor</span>
+                        <span class="tech-pill">L298N</span>
+                        <span class="tech-pill">HC-SR04</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="project-row" data-category="embedded" data-image="/images/projects/notice-board.png" data-brief="Wireless LED Matrix Display">
+            <div class="project-row-main">
+              <div class="project-row-left">
+                <span class="project-row-num">04</span>
+                <div class="project-row-info">
+                  <h3 class="project-row-title">Smart Notice Board</h3>
+                  <span class="project-row-brief">Wireless LED Matrix Display</span>
+                </div>
+              </div>
+              <div class="project-row-right">
+                <span class="project-row-category-tag">Embedded</span>
+                <span class="project-row-date">2022</span>
+                <span class="project-row-arrow">↓</span>
+              </div>
+            </div>
+            <div class="project-expanded-area">
+              <div class="project-expanded-content">
+                <div class="project-details-grid">
+                  <div>
+                    <p class="project-expanded-desc">Digital LED matrix notice board controlled via an Android app over Bluetooth. Allows instant wireless updates without physical intervention, improving communication efficiency by 60% with a 10m wireless range.</p>
+                    <div class="project-mobile-image">
+                      <img src="/images/projects/notice-board.png" alt="Smart Notice Board">
+                    </div>
+                    <div class="project-metrics-container">
+                      <h4 class="project-expanded-subtitle">Key Metrics</h4>
+                      <ul class="project-metrics-list">
+                        <li><span>↳</span> 60% communication improvement</li>
+                        <li><span>↳</span> ~10m wireless range</li>
+                        <li><span>↳</span> Instant wireless updates</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="project-details-right">
+                    <div class="project-tech-container">
+                      <h4 class="project-expanded-subtitle">System Architecture</h4>
+                      <div class="project-tech-pills">
+                        <span class="tech-pill">Arduino</span>
+                        <span class="tech-pill">HC-05 Bluetooth</span>
+                        <span class="tech-pill">LED Matrix</span>
+                        <span class="tech-pill">Android App</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5 -->
+          <div class="project-row" data-category="embedded" data-image="/images/projects/smart-parking.png" data-brief="Automated Parking Gate & Occupancy Sensor">
+            <div class="project-row-main">
+              <div class="project-row-left">
+                <span class="project-row-num">05</span>
+                <div class="project-row-info">
+                  <h3 class="project-row-title">Smart Parking System</h3>
+                  <span class="project-row-brief">Automated Parking Gate & Occupancy Sensor</span>
+                </div>
+              </div>
+              <div class="project-row-right">
+                <span class="project-row-category-tag">Embedded</span>
+                <span class="project-row-date">2025</span>
+                <span class="project-row-arrow">↓</span>
+              </div>
+            </div>
+            <div class="project-expanded-area">
+              <div class="project-expanded-content">
+                <div class="project-details-grid">
+                  <div>
+                    <p class="project-expanded-desc">Automated parking gate system using ESP32. Opens gate via servo motor when a car is detected by IR sensors, closes after a 3-second delay, and manages green/red LED status. Exposes live slot count and occupancy via a fast JSON API.</p>
+                    <div class="project-mobile-image">
+                      <img src="/images/projects/smart-parking.png" alt="Smart Parking System">
+                    </div>
+                    <div class="project-metrics-container">
+                      <h4 class="project-expanded-subtitle">Key Metrics</h4>
+                      <ul class="project-metrics-list">
+                        <li><span>↳</span> Automated servo gate entry</li>
+                        <li><span>↳</span> Red/Green status indicators</li>
+                        <li><span>↳</span> Live slot occupancy JSON API</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="project-details-right">
+                    <div class="project-tech-container">
+                      <h4 class="project-expanded-subtitle">System Architecture</h4>
+                      <div class="project-tech-pills">
+                        <span class="tech-pill">ESP32</span>
+                        <span class="tech-pill">Servo Motor</span>
+                        <span class="tech-pill">IR Sensors</span>
+                        <span class="tech-pill">LEDs</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6 -->
+          <div class="project-row" data-category="web" data-image="/images/projects/songdb.png" data-brief="Music Streaming & Database Platform">
+            <div class="project-row-main">
+              <div class="project-row-left">
+                <span class="project-row-num">06</span>
+                <div class="project-row-info">
+                  <h3 class="project-row-title">SongDB — Music App</h3>
+                  <span class="project-row-brief">Music Streaming & Database Platform</span>
+                </div>
+              </div>
+              <div class="project-row-right">
+                <span class="project-row-category-tag">Web</span>
+                <span class="project-row-date">2025</span>
+                <span class="project-row-arrow">↓</span>
+              </div>
+            </div>
+            <div class="project-expanded-area">
+              <div class="project-expanded-content">
+                <div class="project-details-grid">
+                  <div>
+                    <p class="project-expanded-desc">A full-stack music streaming and database application built with TypeScript. Features include browsing songs, creating playlists, and a sleek modern UI with real-time playback.</p>
+                    <div class="project-mobile-image">
+                      <img src="/images/projects/songdb.png" alt="SongDB — Music App">
+                    </div>
+                    <div class="project-metrics-container">
+                      <h4 class="project-expanded-subtitle">Key Metrics</h4>
+                      <ul class="project-metrics-list">
+                        <li><span>↳</span> Full-stack web application</li>
+                        <li><span>↳</span> Modern dark UI</li>
+                        <li><span>↳</span> Real-time playback</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="project-details-right">
+                    <div class="project-tech-container">
+                      <h4 class="project-expanded-subtitle">System Architecture</h4>
+                      <div class="project-tech-pills">
+                        <span class="tech-pill">TypeScript</span>
+                        <span class="tech-pill">Next.js</span>
+                        <span class="tech-pill">React</span>
+                        <span class="tech-pill">SQL Database</span>
+                      </div>
+                    </div>
+                    <a href="https://github.com/Priyanshu-96-rawat/songDB" target="_blank" rel="noopener" class="project-github-link-btn">
+                      <span>Repository Code ↗</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 7 -->
+          <div class="project-row" data-category="web" data-image="/images/projects/news-bookmarker.png" data-brief="Bookmark & Organize News Articles">
+            <div class="project-row-main">
+              <div class="project-row-left">
+                <span class="project-row-num">07</span>
+                <div class="project-row-info">
+                  <h3 class="project-row-title">News Bookmarker</h3>
+                  <span class="project-row-brief">Bookmark & Organize News Articles</span>
+                </div>
+              </div>
+              <div class="project-row-right">
+                <span class="project-row-category-tag">Web</span>
+                <span class="project-row-date">2025</span>
+                <span class="project-row-arrow">↓</span>
+              </div>
+            </div>
+            <div class="project-expanded-area">
+              <div class="project-expanded-content">
+                <div class="project-details-grid">
+                  <div>
+                    <p class="project-expanded-desc">A news bookmarking web application that lets users save, categorize, and organize articles from around the web. Built with TypeScript for a clean, responsive experience.</p>
+                    <div class="project-mobile-image">
+                      <img src="/images/projects/news-bookmarker.png" alt="News Bookmarker">
+                    </div>
+                    <div class="project-metrics-container">
+                      <h4 class="project-expanded-subtitle">Key Metrics</h4>
+                      <ul class="project-metrics-list">
+                        <li><span>↳</span> Category filtering</li>
+                        <li><span>↳</span> Responsive design</li>
+                        <li><span>↳</span> Bookmark management</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="project-details-right">
+                    <div class="project-tech-container">
+                      <h4 class="project-expanded-subtitle">System Architecture</h4>
+                      <div class="project-tech-pills">
+                        <span class="tech-pill">TypeScript</span>
+                        <span class="tech-pill">React</span>
+                        <span class="tech-pill">Next.js</span>
+                        <span class="tech-pill">API Integration</span>
+                      </div>
+                    </div>
+                    <a href="https://github.com/Priyanshu-96-rawat/news-bookmarker" target="_blank" rel="noopener" class="project-github-link-btn">
+                      <span>Repository Code ↗</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 5 - EXPERIENCE / TIMELINE -->
+    <section id="experience" class="scroll-reveal">
+      <div class="container">
+        <div class="eyebrow-container">
+          <span class="section-num">004 /</span>
+          <span class="eyebrow-label">Journey</span>
+        </div>
+        <h2 class="section-title">Timeline.</h2>
+
+        <div class="timeline-container">
+          
+          <!-- Timeline Entry 1 -->
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <span class="timeline-year">2026</span>
+                <h3 class="timeline-title">B.Tech Graduation</h3>
+              </div>
+              <div class="timeline-subtitle">R.R. Institute</div>
+              <p class="timeline-desc">Completing B.Tech in ECE. Finalizing final year IoT project, compiling sensor modules, and preparing for embedded engineering roles in the industry.</p>
+            </div>
+          </div>
+
+          <!-- Timeline Entry 2 -->
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <span class="timeline-year">2025</span>
+                <h3 class="timeline-title">Smart Shoes Project</h3>
+              </div>
+              <div class="timeline-subtitle">Capstone Project</div>
+              <p class="timeline-desc">Designed and built Capstone project integrating ESP32 obstacle calculations with physical ultrasonic signals and real-time GSM coordinates feedback.</p>
+            </div>
+          </div>
+
+          <!-- Timeline Entry 3 -->
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <span class="timeline-year">2024</span>
+                <h3 class="timeline-title">IoT Health Monitoring</h3>
+              </div>
+              <div class="timeline-subtitle">Academic Project</div>
+              <p class="timeline-desc">Wrote embedded routines to filter raw SpO2/Heart Rate sensor data, broadcasting structural updates directly to Google Firebase servers.</p>
+            </div>
+          </div>
+
+          <!-- Timeline Entry 4 -->
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <span class="timeline-year">2023</span>
+                <h3 class="timeline-title">Smart Notice Board</h3>
+              </div>
+              <div class="timeline-subtitle">Academic Project</div>
+              <p class="timeline-desc">Programmed basic Bluetooth pairing structures on Arduino microcontrollers to update and display dynamic matrix character notifications.</p>
+            </div>
+          </div>
+
+          <!-- Timeline Entry 5 -->
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <span class="timeline-year">2022</span>
+                <h3 class="timeline-title">Started B.Tech ECE</h3>
+              </div>
+              <div class="timeline-subtitle">R.R. Institute</div>
+              <p class="timeline-desc">Commenced undergraduate studies in Electronics & Communication. Joined the official Robotics Club to begin testing basic microcontroller chips.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 6 - CONTACT -->
+    <section id="contact" class="scroll-reveal">
+      <div class="container">
+        <div class="eyebrow-container">
+          <span class="section-num">005 /</span>
+          <span class="eyebrow-label">Contact</span>
+        </div>
+        <h2 class="contact-title">Let's Build Something.</h2>
+        <p class="contact-subtext">Open to internships, collaborations, and IoT projects.</p>
+
+        <div class="contact-grid">
+          
+          <div class="contact-details">
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <a href="mailto:priyanshurawat655@gmail.com" class="contact-value">priyanshurawat655@gmail.com</a>
+            </div>
+            
+            <div class="contact-item">
+              <span class="contact-label">Phone</span>
+              <a href="tel:+919628032027" class="contact-value">+91-9628032027</a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Lucknow, Uttar Pradesh, India</span>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="https://linkedin.com/in/priyanshu-rawat-a71863295" target="_blank" rel="noopener" class="social-link">
+              <span>↗ LinkedIn</span>
+            </a>
+            <a href="https://github.com/Priyanshu-96-rawat" target="_blank" rel="noopener" class="social-link">
+              <span>↗ GitHub</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        © 2026 Priyanshu. All rights reserved.
+      </div>
+      <div class="footer-right">
+        Designed & built with passion.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // 1. PRELOADER LOGIC
+      const bar = document.querySelector('.preloader-progress-bar');
+      const counter = document.querySelector('.preloader-counter');
+      const preloader = document.getElementById('preloader');
+      
+      let percentage = 0;
+      const interval = setInterval(() => {
+        // Increment progress randomly
+        percentage += Math.floor(Math.random() * 12) + 4;
+        if (percentage >= 100) {
+          percentage = 100;
+          clearInterval(interval);
+          bar.style.width = '100%';
+          counter.textContent = '100%';
+          
+          setTimeout(() => {
+            preloader.style.opacity = '0';
+            preloader.style.visibility = 'hidden';
+            
+            // Trigger Hero typing after preloader vanishes
+            setTimeout(startHeroTyping, 200);
+          }, 600);
+        } else {
+          bar.style.width = percentage + '%';
+          counter.textContent = percentage + '%';
+        }
+      }, 70);
+
+      // 2. HERO TYPING EFFECT
+      function startHeroTyping() {
+        const titleText = "PRIYANSHU.";
+        const displayEl = document.querySelector('.hero-title-text');
+        
+        // Skip typing if user prefers reduced motion
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+          displayEl.textContent = titleText;
+          return;
+        }
+
+        let charIndex = 0;
+        displayEl.textContent = '';
+        
+        function typeChar() {
+          if (charIndex < titleText.length) {
+            displayEl.textContent += titleText.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeChar, 140);
+          }
+        }
+        typeChar();
+      }
+
+      // 3. SCROLL REVEALS (Intersection Observer)
+      const scrollReveals = document.querySelectorAll('.scroll-reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      scrollReveals.forEach(el => revealObserver.observe(el));
+
+      // 4. SKILLS PROGRESS BAR ANIMATION (Intersection Observer)
+      const skillBarFills = document.querySelectorAll('.skill-bar-fill');
+      const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const targetFill = entry.target;
+            const targetPct = targetFill.getAttribute('data-percentage');
+            targetFill.style.width = targetPct + '%';
+            skillObserver.unobserve(targetFill);
+          }
+        });
+      }, {
+        threshold: 0.1
+      });
+
+      skillBarFills.forEach(bar => skillObserver.observe(bar));
+
+      // 5. STICKY HEADER SHRNKING AND BLUR
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // 6. ACTIVE NAV SECTION HIGHLIGHTING
+      const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+      const sections = document.querySelectorAll('section');
+
+      function highlightNavOnScroll() {
+        let currentSectionId = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (window.pageYOffset >= (sectionTop - 220)) {
+            currentSectionId = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href').slice(1) === currentSectionId) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', highlightNavOnScroll);
+      highlightNavOnScroll(); // run once on start
+
+      // 7. HAMBURGER MENU / MOBILE DRAWER
+      const hamburger = document.querySelector('.hamburger-btn');
+      const mobileOverlay = document.querySelector('.mobile-nav-overlay');
+      const mobileOverlayLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu() {
+        document.body.classList.toggle('mobile-nav-active');
+        mobileOverlay.classList.toggle('open');
+      }
+
+      hamburger.addEventListener('click', toggleMobileMenu);
+
+      mobileOverlayLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          document.body.classList.remove('mobile-nav-active');
+          mobileOverlay.classList.remove('open');
+        });
+      });
+
+      // 8. PROJECT TABS FILTER & ROW HEIGHT UPDATES
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const projectRows = document.querySelectorAll('.project-row');
+
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          
+          const selectedFilter = tab.getAttribute('data-filter');
+
+          projectRows.forEach(row => {
+            const rowCat = row.getAttribute('data-category');
+            
+            // Auto-collapse expanded accordion on filter switch
+            row.classList.remove('expanded');
+            row.querySelector('.project-expanded-area').style.maxHeight = '0px';
+
+            if (selectedFilter === 'all' || rowCat === selectedFilter) {
+              row.style.display = 'block';
+              void row.offsetWidth; // force redraw
+              row.style.opacity = '1';
+              row.style.transform = 'translateY(0) scale(1)';
+            } else {
+              row.style.opacity = '0';
+              row.style.transform = 'translateY(12px) scale(0.98)';
+              setTimeout(() => {
+                if (row.style.opacity === '0') {
+                  row.style.display = 'none';
+                }
+              }, 300);
+            }
+          });
+        });
+      });
+
+      // 9. PROJECT ROW ACCORDION EXPANSION
+      projectRows.forEach(row => {
+        const mainClick = row.querySelector('.project-row-main');
+        const expandedArea = row.querySelector('.project-expanded-area');
+
+        mainClick.addEventListener('click', (e) => {
+          // Do not expand if clicking links
+          if (e.target.closest('.project-github-link-btn')) return;
+
+          const isExpanded = row.classList.contains('expanded');
+
+          // Close other expanded rows
+          projectRows.forEach(r => {
+            if (r !== row && r.classList.contains('expanded')) {
+              r.classList.remove('expanded');
+              r.querySelector('.project-expanded-area').style.maxHeight = '0px';
+            }
+          });
+
+          if (isExpanded) {
+            row.classList.remove('expanded');
+            expandedArea.style.maxHeight = '0px';
+          } else {
+            row.classList.add('expanded');
+            expandedArea.style.maxHeight = expandedArea.scrollHeight + 'px';
+          }
+        });
+      });
+
+      // 10. CUSTOM CURSOR & PROJECT PREVIEW PHYSICS WITH INTERPOLATED LAG
+      const cursorDot = document.querySelector('.custom-cursor-dot');
+      const cursorRing = document.querySelector('.custom-cursor-ring');
+      const floatingPreview = document.getElementById('project-floating-preview');
+      const previewImg = floatingPreview.querySelector('img');
+      const previewCaption = floatingPreview.querySelector('.preview-image-caption');
+      
+      let cursorX = 0, cursorY = 0;
+      let ringX = 0, ringY = 0;
+      let previewX = 0, previewY = 0;
+      
+      window.addEventListener('mousemove', (e) => {
+        cursorX = e.clientX;
+        cursorY = e.clientY;
+        
+        cursorDot.style.left = cursorX + 'px';
+        cursorDot.style.top = cursorY + 'px';
+      });
+
+      function animatePhysics() {
+        // Cursor Ring interpolation (0.13 multiplier)
+        const dx = cursorX - ringX;
+        const dy = cursorY - ringY;
+        ringX += dx * 0.13;
+        ringY += dy * 0.13;
+        cursorRing.style.left = ringX + 'px';
+        cursorRing.style.top = ringY + 'px';
+
+        // Floating Preview interpolation (0.12 multiplier with 24px cursor offset)
+        const targetX = cursorX + 24;
+        const targetY = cursorY + 24;
+        const pdx = targetX - previewX;
+        const pdy = targetY - previewY;
+        previewX += pdx * 0.12;
+        previewY += pdy * 0.12;
+        floatingPreview.style.left = previewX + 'px';
+        floatingPreview.style.top = previewY + 'px';
+        
+        requestAnimationFrame(animatePhysics);
+      }
+      
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        animatePhysics();
+        
+        // Add interactive hover states for growing cursor dot/ring
+        const interactiveElements = document.querySelectorAll(
+          'a, button, .filter-tab, .timeline-dot, .specialty-pill, .skill-card, .project-row-main, .contact-value, .project-github-link-btn'
+        );
+
+        interactiveElements.forEach(item => {
+          item.addEventListener('mouseenter', () => {
+            document.body.classList.add('hovering-interactive');
+          });
+          item.addEventListener('mouseleave', () => {
+            document.body.classList.remove('hovering-interactive');
+          });
+        });
+
+        // Hover events for floating project previews
+        projectRows.forEach(row => {
+          row.addEventListener('mouseenter', () => {
+            const imgUrl = row.getAttribute('data-image');
+            const brief = row.getAttribute('data-brief');
+            
+            previewImg.src = imgUrl;
+            previewCaption.textContent = brief;
+            
+            // Instantly position preview to cursor coordinates to avoid entry visual jump
+            previewX = cursorX + 24;
+            previewY = cursorY + 24;
+            floatingPreview.style.left = previewX + 'px';
+            floatingPreview.style.top = previewY + 'px';
+            
+            floatingPreview.classList.add('visible');
+          });
+
+          row.addEventListener('mouseleave', () => {
+            floatingPreview.classList.remove('visible');
+          });
+        });
+      } else {
+        // Hide cursors if user prefers reduced motion
+        cursorDot.style.display = 'none';
+        cursorRing.style.display = 'none';
+        floatingPreview.style.display = 'none';
+      }
+
+    });
+  </script>
+</body>
+</html>
