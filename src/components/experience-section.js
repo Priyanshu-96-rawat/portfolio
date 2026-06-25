@@ -7,7 +7,7 @@ import Image from "next/image";
 const timeline = [
     {
         year: "2026",
-        title: "B.Tech Graduation (Expected)",
+        title: "B.Tech Graduation",
         org: "R.R. Institute of Modern Technology",
         desc: "Final year student in Electronics & Communication Engineering. Specializing in Embedded Systems and IoT architecture.",
         type: "academic",
@@ -133,16 +133,8 @@ export default function ExperienceSection() {
                 </motion.div>
 
                 {/* Timeline */}
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                    style={{
-                        position: "relative",
-                        paddingLeft: "48px",
-                        marginTop: "60px",
-                    }}
+                <div
+                    className="timeline-container"
                 >
                     {/* Animated Vertical Line */}
                     <motion.div
@@ -150,13 +142,9 @@ export default function ExperienceSection() {
                         whileInView={{ height: "100%" }}
                         viewport={{ once: true }}
                         transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
+                        className="timeline-line"
                         style={{
-                            position: "absolute",
-                            left: "15px",
-                            top: 0,
-                            width: "2px",
                             background: "linear-gradient(to bottom, var(--accent), var(--pink), var(--tertiary))",
-                            borderRadius: "2px",
                         }}
                     />
 
@@ -177,17 +165,10 @@ export default function ExperienceSection() {
                                     whileInView={{ scale: 1 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.08, type: "spring", stiffness: 400, damping: 15 }}
+                                    className="timeline-dot"
                                     style={{
-                                        position: "absolute",
-                                        left: "-40px",
-                                        top: "28px",
-                                        width: "12px",
-                                        height: "12px",
-                                        borderRadius: "50%",
                                         background: color,
                                         boxShadow: `0 0 12px ${color}, 0 0 24px ${color}30`,
-                                        zIndex: 2,
-                                        border: "2px solid var(--bg-primary)",
                                     }}
                                 />
 
@@ -199,15 +180,10 @@ export default function ExperienceSection() {
                                     onMouseEnter={() => setHoveredIdx(i)}
                                     onMouseLeave={() => setHoveredIdx(null)}
                                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                                    className="experience-card"
                                     style={{
-                                        background: "var(--bg-secondary)",
-                                        border: "1px solid var(--border)",
                                         borderColor: hoveredIdx === i ? color : "var(--border)",
-                                        borderRadius: "16px",
-                                        padding: "28px 32px",
                                         boxShadow: hoveredIdx === i ? "0 20px 50px rgba(17, 16, 41, 0.08)" : "0 4px 20px rgba(17, 16, 41, 0.03)",
-                                        cursor: "default",
-                                        transition: "border-color 0.3s ease, box-shadow 0.3s ease",
                                     }}
                                 >
                                     {/* Top Row: Year + Type Tag */}
@@ -282,7 +258,76 @@ export default function ExperienceSection() {
                             </motion.div>
                         );
                     })}
-                </motion.div>
+                </div>
+
+                <style jsx>{`
+                    .timeline-container {
+                        position: relative;
+                        padding-left: 48px;
+                        margin-top: 60px;
+                    }
+                    .timeline-line {
+                        position: absolute;
+                        left: 19px;
+                        top: 0;
+                        width: 2px;
+                        border-radius: 2px;
+                    }
+                    .timeline-dot {
+                        position: absolute;
+                        left: -34px;
+                        top: 28px;
+                        width: 12px;
+                        height: 12px;
+                        border-radius: 50%;
+                        border: 2px solid var(--bg-primary);
+                        z-index: 2;
+                    }
+                    .experience-card {
+                        background: var(--bg-secondary);
+                        border: 1px solid var(--border);
+                        border-radius: 16px;
+                        padding: 28px 32px;
+                        cursor: default;
+                        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+                    }
+
+                    @media (max-width: 768px) {
+                        .timeline-container {
+                            padding-left: 32px;
+                        }
+                        .timeline-line {
+                            left: 14px;
+                        }
+                        .timeline-dot {
+                            left: -22px;
+                            top: 24px;
+                            width: 10px;
+                            height: 10px;
+                        }
+                        .experience-card {
+                            padding: 20px 24px;
+                        }
+                    }
+
+                    @media (max-width: 480px) {
+                        .timeline-container {
+                            padding-left: 20px;
+                        }
+                        .timeline-line {
+                            left: 9px;
+                        }
+                        .timeline-dot {
+                            left: -14px;
+                            top: 20px;
+                            width: 8px;
+                            height: 8px;
+                        }
+                        .experience-card {
+                            padding: 16px 18px;
+                        }
+                    }
+                `}</style>
             </div>
         </section>
     );

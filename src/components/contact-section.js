@@ -178,10 +178,11 @@ export default function ContactSection() {
                                                 color: "var(--text-primary)",
                                                 textDecoration: "none",
                                                 transition: "color 0.3s ease",
+                                                wordBreak: "break-all",
                                             }}
                                         >{contact.value}</a>
                                     ) : (
-                                        <p style={{ fontSize: "1.05rem", fontWeight: 600, color: "var(--text-primary)" }}>{contact.value}</p>
+                                        <p style={{ fontSize: "1.05rem", fontWeight: 600, color: "var(--text-primary)", wordBreak: "break-all" }}>{contact.value}</p>
                                     )}
                                 </motion.div>
                             ))}
@@ -240,13 +241,7 @@ export default function ContactSection() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <div style={{
-                            padding: "36px 40px",
-                            background: "var(--bg-secondary)",
-                            border: "1px solid var(--border)",
-                            borderRadius: "20px",
-                            boxShadow: "0 8px 30px rgba(17, 16, 41, 0.04)",
-                        }}>
+                        <div className="contact-form-card">
                             <h3 style={{
                                 fontFamily: "var(--font-display)",
                                 fontSize: "1.3rem",
@@ -367,9 +362,22 @@ export default function ContactSection() {
             </div>
 
             <style jsx global>{`
+                .contact-form-card {
+                    padding: 36px 40px;
+                    background: var(--bg-secondary);
+                    border: 1px solid var(--border);
+                    border-radius: 20px;
+                    box-shadow: 0 8px 30px rgba(17, 16, 41, 0.04);
+                }
                 @media (max-width: 768px) {
                     .contact-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
                     .contact-form-row { grid-template-columns: 1fr !important; gap: 20px !important; }
+                }
+                @media (max-width: 480px) {
+                    .contact-form-card {
+                        padding: 24px 20px !important;
+                        border-radius: 16px !important;
+                    }
                 }
             `}</style>
         </section>

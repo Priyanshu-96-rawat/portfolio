@@ -149,6 +149,27 @@ img {
   }
 }
 
+@media (max-width: 480px) {
+  :root {
+    --section-gap: 60px;
+    --container-padding: 16px;
+  }
+
+  html {
+    font-size: 14px;
+  }
+}
+
+/* ===== Performance Optimizations ===== */
+button, a, input, textarea {
+  touch-action: manipulation;
+}
+
+.bg-glow-blob {
+  will-change: transform;
+  contain: layout style;
+}
+
 /* ===== Technical Blueprint Grid Overlay ===== */
 .grid-bg {
   position: absolute;

@@ -9,7 +9,7 @@ const educationData = [
         title: "B.Tech in ECE",
         org: "R.R. Institute of Modern Technology",
         date: "2022 — 2026",
-        score: "74%",
+        score: "78.17%",
         desc: "Specializing in Embedded Systems and IoT. Active member of the Robotics Club.",
         color: "#ffffff",
     },

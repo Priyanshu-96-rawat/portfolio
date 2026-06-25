@@ -534,6 +534,11 @@ const Hero = () => {
                         justify-content: center !important;
                     }
                 }
+                @media (max-width: 480px) {
+                    .hero-left-col {
+                        padding: 120px 20px 40px 20px !important;
+                    }
+                }
             `}</style>
         </section>
     );

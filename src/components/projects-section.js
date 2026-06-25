@@ -69,6 +69,7 @@ const projectsData = [
         metrics: ["60% communication improvement", "~10m wireless range", "Instant wireless updates"],
         date: "2022 — 2023",
         images: [
+            "/images/projects/notice-board-ai.png",
             "/images/projects/notice-board-real.jpeg",
             "/images/projects/notice-board.png"
         ],
@@ -84,6 +85,7 @@ const projectsData = [
         metrics: ["Automated servo gate entry", "Red/Green status indicators", "Live slot occupancy JSON API"],
         date: "2025",
         images: [
+            "/images/projects/smart-parking-ai.png",
             "/images/projects/smart-parking-real.jpeg",
             "/images/projects/smart-parking.png"
         ],
@@ -329,7 +331,7 @@ export default function ProjectsSection() {
                 {/* 2-Column Grid Layout */}
                 <div style={{
                     display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(min(350px, 100%), 1fr))",
                     gap: "32px",
                     marginTop: "40px",
                     alignItems: "start",
@@ -536,6 +538,11 @@ export default function ProjectsSection() {
                         .projects-grid {
                             grid-template-columns: 1fr !important;
                             gap: 24px !important;
+                        }
+                    }
+                    @media (max-width: 480px) {
+                        .projects-grid {
+                            gap: 16px !important;
                         }
                     }
                     .scrollbar-thin::-webkit-scrollbar {

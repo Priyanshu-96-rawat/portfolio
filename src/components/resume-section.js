@@ -20,9 +20,9 @@ const resumeData = {
     github: "https://github.com/Priyanshu-96-rawat",
     summary: "Passionate Electronics & Communication Engineering student with hands-on experience in IoT systems, embedded programming, and hardware design. Proven ability to design end-to-end smart solutions from concept to deployment. Seeking opportunities in embedded systems and IoT development.",
     education: [
-        { degree: "B.Tech in Electronics & Communication Engineering", school: "R.R. Institute of Modern Technology", year: "2022 — 2026", score: "74%" },
-        { degree: "12th Grade (CBSE)", school: "Cosmopolitan Inter College", year: "2022", score: "63%" },
-        { degree: "10th Grade (CBSE)", school: "Cosmopolitan Inter College", year: "2020", score: "82%" },
+        { degree: "B.Tech in Electronics & Communication Engineering", school: "R.R. Institute of Modern Technology", year: "2022 — 2026", score: "78.17%" },
+        { degree: "12th Grade", school: "Cosmopolitan Inter College", year: "2022", score: "63%" },
+        { degree: "10th Grade", school: "Cosmopolitan Inter College", year: "2020", score: "82%" },
     ],
     skills: {
         "Programming": ["C/C++", "Python", "Embedded C", "HTML/CSS/JS"],
